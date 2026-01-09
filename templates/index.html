@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>QuickTranslate</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<div class="container">
+    <h2>QuickTranslate</h2>
+
+    <textarea id="text" placeholder="Enter your message here..."></textarea>
+
+    <div class="dropdowns">
+        <select id="src">
+            <option value="en">English</option>
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="kn">Kannada</option>
+            <option value="bn">Bengali</option>
+        </select>
+
+        <select id="dest">
+            <option value="ta">Tamil</option>
+            <option value="hi">Hindi</option>
+            <option value="en">English</option>
+            <option value="te">Telugu</option>
+            <option value="ml">Malayalam</option>
+            <option value="kn">Kannada</option>
+            <option value="bn">Bengali</option>
+        </select>
+    </div>
+
+    <button onclick="translateText()">Translate</button>
+    <button onclick="toggleHistory()">View History</button>
+    <button onclick="downloadHistoryImage()">Download History as Image</button>
+
+    <div class="output-box">
+        <h3>Translated Message</h3>
+        <p id="result">—</p>
+
+        <h3>English Spelling (Pronunciation)</h3>
+        <p id="pronunciation">—</p>
+
+        <button class="listen-btn" onclick="speakText()">Listen</button>
+    </div>
+</div>
+
+<!-- REQUIRED FOR IMAGE EXPORT -->
+<div id="history-image" class="image-container" style="display:none;"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"></script>
+<script src="/static/script.js"></script>
+</body>
+</html>
